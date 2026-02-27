@@ -1,0 +1,164 @@
+/* Mengimpor font 'Poppins' dari Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+/* Selector Universal (*): Mengatur ulang style default dan menetapkan beberapa properti dasar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Memastikan padding dan border termasuk dalam total lebar/tinggi elemen */
+    font-family: "Poppins", sans-serif;
+    color: white; /* Teks default berwarna putih */
+    font-weight: 600; /* Ketebalan font default */
+}
+
+/* Mengatur style untuk body, sebagai latar belakang utama */
+body {
+    background: url(assets/background.jpg);
+    width: 100%;
+    height: 100vh; /* Tinggi 100% dari viewport height (tinggi layar) */
+    background-size: cover;
+    background-position: center;
+    display: flex; /* Menggunakan flexbox untuk menengahkan container utama */
+    align-items: center; /* Menengahkan secara vertikal */
+    justify-content: center; /* Menengahkan secara horizontal */
+}
+
+/* Pseudo-element '::before' pada body untuk membuat efek overlay blur (glassmorphism) */
+body::before {
+    content: ""; /* Wajib ada untuk pseudo-element */
+    position: absolute;
+    width: 100%;
+    height: 100vh; 
+    background: rgba(0, 0, 0, 0.15); /* Overlay hitam transparan */
+    backdrop-filter: blur(15px); /* Efek blur pada elemen di belakangnya */
+}
+
+/* UTILITIES: Class bantuan yang bisa digunakan berulang kali */ 
+.regular-txt {
+    font-weight: 400; /* Mengatur teks menjadi tidak tebal */
+}
+
+/* Container utama aplikasi */
+.main-container {
+    width: 300px;
+    height: 496px;
+    z-index: 1; /* Menaikkan layer di atas overlay blur dari body::before */
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.15), rgba(255, 255, 255, 0.15)); /* Latar belakang gradasi transparan */
+    border-radius: 12px;
+    backdrop-filter: blur(100px); /* Efek blur yang lebih kuat untuk container ini */
+    padding: 20px;
+}
+
+/* INPUT CONTAINER: Styling untuk bagian input pencarian */
+.input-container {
+    position: relative; /* Diperlukan agar tombol search bisa diposisikan absolut di dalamnya */
+    margin-bottom: 25px;
+}
+.city-input {
+    width: 100%;
+    padding: 10px 16px;
+    border-radius: 99px; /* Membuat input menjadi sangat melengkung (pil) */
+    border: 3px solid transparent;
+    background: rgba(0, 0, 0, 0.15);
+    outline: none;
+    font-weight: 500;
+    transition: 0.25s border;
+    padding-right: 45px; /* Memberi ruang di kanan untuk tombol search */
+}
+.city-input:focus{
+    border: 3px solid rgba(0, 0, 0, 0.15); /* Border saat input di-klik/aktif */
+}
+.city-input::placeholder {
+    color: rgba(255, 255, 255, 0.75); /* Warna teks placeholder */
+}
+.search-btn {
+    position: absolute; /* Diposisikan absolut terhadap .input-container */
+    right: 16px; /* Posisi 16px dari kanan */
+    top: 50%; /* Posisi 50% dari atas */
+    transform: translateY(-50%); /* Trik untuk menengahkan secara vertikal dengan sempurna */
+    background: none;
+    display: flex;
+    border: none;
+    cursor: pointer;
+}
+
+/* WEATHER-INFO: Styling untuk section utama informasi cuaca */
+.weather-info {
+   display: flex;
+   flex-direction: column; /* Mengatur item agar tersusun vertikal */
+   gap: 25px; /* Jarak antar item di dalamnya */
+}
+.location-date-container, .weather-summary-container, .weather-conditions-container {
+    display: flex;
+    justify-content: space-between; /* Memberi ruang di antara item-itemnya */
+    align-items: center; /* Menyelaraskan item secara vertikal */
+}
+.location, .condition-item {
+    display: flex;
+    align-items: center;
+    gap: 6px; /* Jarak antar ikon dan teks */
+}
+.weather-summary-img {
+    width: 120px;
+    height: 120px;
+}
+.weather-summary-info {
+    text-align: end; /* Teks rata kanan */
+}
+.condition-item span {
+    font-size: 30px; /* Ukuran ikon kelembapan dan angin */
+}
+
+/* Styling untuk container prakiraan cuaca */
+.forecast-items-container {
+    display: flex; /* Mengatur item agar berjajar horizontal */
+    gap: 15px;
+    overflow: scroll; /* Membuat container bisa di-scroll secara horizontal jika isinya melebihi lebar */
+    padding-bottom: 12px; /* Memberi ruang di bawah untuk scrollbar */
+}
+/* Styling untuk scrollbar (hanya berfungsi di browser berbasis WebKit seperti Chrome/Safari) */
+.forecast-items-container::-webkit-scrollbar {
+    height: 8px; /* Tinggi scrollbar */
+}
+.forecast-items-container::-webkit-scrollbar-corner {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 99px;
+}
+.forecast-items-container::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.15); /* Warna 'pegangan' scrollbar */
+    border-radius: 99px;
+}
+/* Styling untuk setiap item prakiraan cuaca */
+.forecast-item {
+    min-width: 70px; /* Lebar minimal setiap item */
+    background: rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column; /* Mengatur konten di dalamnya (tanggal, ikon, suhu) agar tersusun vertikal */
+    gap: 6px;
+    padding: 10px;
+    align-items: center; /* Konten di tengah secara horizontal */
+    border-radius: 12px;
+    transition: 0.3s background;
+}
+.forecast-item:hover {
+    background: rgba(255, 255, 255, 0.15); /* Efek saat kursor diarahkan */
+}
+.forecast-item-img {
+    width: 35px;
+    height: 35px;
+}
+
+/* SECTION:MESSAGE - Styling umum untuk section pesan (Search City & Not Found) */
+.section-message {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 15px;
+    margin-top: 25%;
+}
+.section-message img {
+    height: 180px;
+    width: fit-content;
+}
